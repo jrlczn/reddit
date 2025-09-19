@@ -11,22 +11,18 @@ class RedditHomePage extends StatefulWidget {
 class _RedditHomePageState extends State<RedditHomePage> {
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width; // 📏 get screen width
+    final width = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      // 🔺 AppBar
       appBar: AppBar(
         backgroundColor: Colors.black,
         elevation: 0,
         title: Row(
           children: [
-            // 🔺 Menu Button
             IconButton(
               icon: const Icon(Icons.menu, color: Colors.white),
               onPressed: () {},
             ),
-
-            // 🔺 Reddit Logo Text
             const Text(
               "reddit",
               style: TextStyle(
@@ -38,23 +34,20 @@ class _RedditHomePageState extends State<RedditHomePage> {
             const Icon(Icons.arrow_drop_down, color: Colors.white),
           ],
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.search, color: Colors.white),
-            onPressed: () {},
-          ),
-          const CircleAvatar(
+        actions: const [
+          Icon(Icons.search, color: Colors.white),
+          SizedBox(width: 10),
+          CircleAvatar(
             backgroundColor: Colors.grey,
             radius: 16,
             child: Icon(Icons.person, color: Colors.black),
           ),
-          const SizedBox(width: 10),
+          SizedBox(width: 10),
         ],
       ),
 
-      // 🔺 Body (responsive with MediaQuery)
+      // 🔹 Responsive layout
       body: width < 600
-          // 📱 Mobile → normal ListView
           ? ListView(
               children: const [
                 PostCard(
@@ -81,14 +74,50 @@ class _RedditHomePageState extends State<RedditHomePage> {
                   shares: "1.2k",
                   imagePath: "assets/cas.png",
                 ),
+                // 🔹 New Post #1
+                PostCard(
+                  subreddit: "r/mich",
+                  time: "6h",
+                  views: "52k views",
+                  title: "etoh ung SinaYang moeh",
+                  username: "u/badgirl",
+                  comments: "220",
+                  upvotes: "5.7k",
+                  awards: "4",
+                  shares: "680",
+                  imagePath: "assets/cutams.png",
+                ),
+                // 🔹 New Post #2
+                PostCard(
+                  subreddit: "r/james",
+                  time: "12h",
+                  views: "89k views",
+                  title: "billiards?",
+                  username: "u/billiardmaster",
+                  comments: "340",
+                  upvotes: "7.2k",
+                  awards: "6",
+                  shares: "1.1k",
+                  imagePath: "assets/cals.png",
+                ),
+                // 🔹 New Post #3
+                PostCard(
+                  subreddit: "r/karlo",
+                  time: "2d",
+                  views: "310k views",
+                  title: "smileyface",
+                  username: "u/luigi",
+                  comments: "890",
+                  upvotes: "12.4k",
+                  awards: "10",
+                  shares: "4.3k",
+                  imagePath: "assets/cabs2.png",
+                ),
               ],
             )
-          // 🖥️ Tablet/Desktop → grid-style layout
           : GridView.count(
-              crossAxisCount: width < 1000
-                  ? 2
-                  : 3, // 2 cols tablet, 3 cols desktop
-              childAspectRatio: 0.75, // controls card height
+              crossAxisCount: width < 1000 ? 2 : 3,
+              childAspectRatio: 0.75,
               children: const [
                 PostCard(
                   subreddit: "r/pv",
@@ -113,6 +142,42 @@ class _RedditHomePageState extends State<RedditHomePage> {
                   awards: "5",
                   shares: "1.2k",
                   imagePath: "assets/cas.png",
+                ),
+                PostCard(
+                  subreddit: "r/mich",
+                  time: "6h",
+                  views: "52k views",
+                  title: "etoh ung SinaYang moeh",
+                  username: "u/badgirl",
+                  comments: "220",
+                  upvotes: "5.7k",
+                  awards: "4",
+                  shares: "680",
+                  imagePath: "assets/cutams.png",
+                ),
+                PostCard(
+                  subreddit: "r/james",
+                  time: "12h",
+                  views: "89k views",
+                  title: "billiards?",
+                  username: "u/billiardmaster",
+                  comments: "340",
+                  upvotes: "7.2k",
+                  awards: "6",
+                  shares: "1.1k",
+                  imagePath: "assets/cals.png",
+                ),
+                PostCard(
+                  subreddit: "r/karlo",
+                  time: "2d",
+                  views: "310k views",
+                  title: "smileyface",
+                  username: "u/luigi",
+                  comments: "890",
+                  upvotes: "12.4k",
+                  awards: "10",
+                  shares: "4.3k",
+                  imagePath: "assets/cabs2.png",
                 ),
               ],
             ),
